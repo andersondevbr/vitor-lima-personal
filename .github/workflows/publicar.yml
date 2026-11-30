@@ -1,0 +1,16 @@
+name: publicar
+on: push
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ls *.zip >/dev/null 2>&1 || exit 0
+          unzip -o *.zip && rm *.zip
+          sed -i 's| · CREF <!-- PREENCHER --> 000000-G/SP||' index.html
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A && git commit -m "Publica o site" && git push
